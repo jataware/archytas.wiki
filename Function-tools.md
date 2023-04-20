@@ -64,4 +64,4 @@ myTool:
 
 ```
 2. manages calling the function and passing the results to the LLM
-Normally all communication with the LLM is handled as string in, string out, so the `@tool` decorator manages the conversion from string to the correct types, and then converting the results back to a string the LLM can understand
+    - Normally all communication with the LLM is handled as string in, string out, so the `@tool` decorator manages the conversion from string to the correct types, and then converting the results back to a string the LLM can understand
