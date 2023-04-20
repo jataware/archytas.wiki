@@ -1,6 +1,6 @@
 # Creating a function tool
 
-Function tools are the simplest way to build custom tools for a `ReActAgent`
+Function tools are the simplest way to build custom tools for a [`ReActAgent`](https://github.com/jataware/archytas/wiki/ReActAgent)
 1. create your function
 1. add type annotations
 1. add a docstring (with matching type information)
