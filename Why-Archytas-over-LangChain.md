@@ -34,9 +34,10 @@ Archytas provides the @toolset decorator which applies to classes. This easily s
 * For stateful tools, Archytas maintains an instance of the class toolset when running the ReAct loop, making it trivial to maintain and update the state whenever any of the tool methods are called.
 
 ## Graceful error handling
-Archytas tools can raise exceptions, which then get caught and shown to the LLM in a consistent manner. In the Archytas ReAct loop, the LLM can then seamlessly recover from errors encountered while using tools, based on the exceptions. It makes it very easy for developers to indicate errors to the LLM agent when a tool gets misused.
+LangChain does not catch exceptions generated inside of tools. Instead if you want to indicate that an error has occurred, your tool must return a string that says so. This complicates the development of the tools as it muddies the distinction between valid tool results and invalid tool errors. The programmer needs to be careful that all string returned that were because of an error are obviously erroneous to the LLM.
 
-(TODO: verify how langchain handles exceptions during tool usage)
+In Archytas, errors can be indicated by raising an exception. Tools can raise an exception at any point, which then get caught and shown to the LLM in a consistent manner indicating the error state. In the Archytas ReAct loop, the LLM can then seamlessly recover from errors encountered while using tools, based on the exceptions. It makes it very easy for developers to indicate errors to the LLM agent when a tool gets misused. Sometimes, the LLM is even able to handle deeper exceptions that the developer didn't anticipate (e.g. due to bugs in the tool), and try alternative inputs that don't trigger the error.
+
 
 ## Archytas generates better prompts
 In langchain, when making a tool or set of tools, _**it's really up to you to provide correct/compelling descriptions of your tools and how they should be used**_. Unfortunately you can't explain using a python context, since the LLM doesn't call tools like python function calls--you have to explain according to how LangChain has prompted the LLM to respond. It's a bit difficult to dig into langchain to find the exact format that gets used to prompt the LLM, but it looks like this:
