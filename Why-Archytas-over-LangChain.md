@@ -34,7 +34,7 @@ Archytas provides the @toolset decorator which applies to classes. This easily s
 * For stateful tools, Archytas maintains an instance of the class toolset when running the ReAct loop, making it trivial to maintain and update the state whenever any of the tool methods are called.
 
 ## Graceful error handling
-Archytas tools can raise exceptions, which then get caught and shown to the LLM in a consistent manner. In the Archytas ReAct loop, the LLM can then seamlessly recover from errors encountered while using tools, based on the exceptions. 
+Archytas tools can raise exceptions, which then get caught and shown to the LLM in a consistent manner. In the Archytas ReAct loop, the LLM can then seamlessly recover from errors encountered while using tools, based on the exceptions. It makes it very easy for developers to indicate errors to the LLM agent when a tool gets misused.
 
 (TODO: verify how langchain handles exceptions during tool usage)
 
@@ -71,10 +71,10 @@ def example_tool(arg1:int, arg2:str='', arg3:dict=None) -> int:
     Returns:
         int: Description of the return value
     """
-    # do tool work here
+    # do tool work here. return an int
 ```
 
-This docstring is sufficient to facilitate creating a prompt that will allow the agent to call this tool. The developer doesn't need to worry about ensuring that the prompt accurately describes the mechanics of calling tools,
+This docstring is sufficient to facilitate creating a prompt that will allow the agent to call this tool. The developer doesn't need to worry about ensuring that the prompt accurately describes the mechanics of calling tools, just that the tool has good enough (well formatted) documentation that a human could understand.
 
 ## Archytas is simpler & easier to peek inside
 Under the hood, Archytas does a lot of automatic prompt generation for you. But it is very easy to peek in and see the raw values being generated/sent to the OpenAI API:
