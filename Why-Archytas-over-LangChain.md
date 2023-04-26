@@ -39,7 +39,26 @@ Archytas tools can raise exceptions, which then get caught and shown to the LLM 
 (TODO: verify how langchain handles exceptions during tool usage)
 
 ## Archytas generates better prompts
-(in langchain, when making a tool, you had to explain in detail how your tool worked so the llm could use it. but it wasn't really obvious how to explain the precise format that inputs/outputs should take.)(Archytas has a very clear paradigm that is responses are parsed as json, tool input arguments are extracted from fields in the json. prompt for this is generated automatically assuming the tool is type annotated and has a matching docstring)
+In langchain, when making a tool or set of tools, _**it's really up to you to provide correct/compelling descriptions of your tools and how they should be used**_. Unfortunately you can't explain using a python context, since the LLM doesn't call tools like python function calls--you have to explain according to how LangChain has prompted the LLM to respond. It's a bit difficult to dig into langchain to find the exact format that gets used to prompt the LLM, but it looks like this:
+```
+Question: the input question you must answer
+Thought: you should always think about what to do
+Action: the action to take, should be one of [<list of tool names you gave the llm>]
+Action Input: the input to the action
+Observation: the result of the action
+... (this Thought/Action/Action Input/Observation can repeat N times)
+Thought: I now know the final answer
+Final Answer: the final answer to the original input question
+```
+
+so any descriptions you make for your tools need to keep this pattern in mind. Additionally, since it's freeform text, you're really on the hook for explaining to the LLM how you expect input, which is especially tricky if you have multiple arguments you want it to pass in. All this is to say, _**writing good prompts in langchain is a lot of work**_.
+
+Archytas makes this process trivial:
+* if your tool has type annotations, and a matching docstring, Archytas automatically generates the prompt for you. All you have to worry about is describing how your tool works, and ensuring that the docstring is up to date.
+
+
+
+, you had to explain in detail how your tool worked so the llm could use it. but it wasn't really obvious how to explain the precise format that inputs/outputs should take.)(Archytas has a very clear paradigm that is responses are parsed as json, tool input arguments are extracted from fields in the json. prompt for this is generated automatically assuming the tool is type annotated and has a matching docstring)
 
 ## Archytas is simpler & easier to peek inside
 Under the hood, Archytas does a lot of automatic prompt generation for you. But it is very easy to peek in and see the raw values being generated/sent to the OpenAI API:
