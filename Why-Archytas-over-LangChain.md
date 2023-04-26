@@ -94,3 +94,9 @@ While True:
     answer = agent.react(query)
     print(agent.messages) # now messages contains your query and the raw LLM response
 ```
+
+## Where LangChain beats Archytas
+(TODO)
+* LangChain has more built in tools
+* LangChain has flexibility to use other models
+  * archytas is locked into GPT-4 (or GPT-3.5, but it's broken)
