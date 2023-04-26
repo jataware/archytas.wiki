@@ -1,14 +1,14 @@
-## Langchain's ReAct process does not work reliably with GPT-4 (or GPT-3.5)
+## Langchain's ReAct process does not work reliably with GPT-4
 langchain defaults to GPT-3 (Davinci), but GPT-3 has limited planning capacity and frequently fails to accomplish mildly complex tasks. GPT-4 is much more capable, and quite necessary to have a chance at doing most of the things that are useful but complex
 
-langchain supports the GPT-3.5/GPT-4 chat-style API interface, but the prompting is not good enough. Frequently both fail models will fail to follow the expected langchain format (which would be parsed into thoughts/actions/input/etc.), causing langchain to crash.
+langchain supports the GPT-3.5/GPT-4 chat-style API interface, but the prompting is not good enough. Frequently both will fail to follow the expected langchain format (which would be parsed into thoughts/actions/input/etc.), causing langchain to crash.
 
 Archytas is purpose built around GPT-4, and properly prompts it to generate output in the desired format. On the rare occasions GPT-4 fails to follow the format, archytas feeds the LLM sensible error messages that allow the agent to recover and continue using the correct format.
 
 ### GPT-3.5-turbo support
 unfortunately it seems GPT-3.5-turbo is a lost cause in any sort of ReAct loop:
-* No amount of prompting can convince it to output a valid json without any extra text outside the json body
-* handling the spurious text (e.g. via dirtyjson) allows it's responses to be parsed by Archytas, but it frequently gets stuck in infinite loops of repeating the same thing over and over, rather than continuing the ReAct process until the task is solved
+* No amount of prompting can convince it to output a valid json without any extra text outside the json body, though it will generate valid json's that archytas can use.
+* handling the spurious text (e.g. via dirtyjson) is possible, but it frequently gets stuck in infinite loops of repeating the same thing over and over, rather than continuing the ReAct process until the task is solved
 
 ## Archytas has better tool ergonomics
 Tools created in langchain must be a function that take a single string as input, and then return a single string as output. If the tool wants to use a different type or have multiple inputs, it must explicitly handle parsing the input string into the desired shape. And same for any output which must be manually converted to a string format so the LLM can understand it. Additionally, it is up to the tool developer to explain to the LLM any expectations for the input so that it can be parsed accordingly. This is pretty ad-hoc if you're doing anything more complex than string in, string out.
