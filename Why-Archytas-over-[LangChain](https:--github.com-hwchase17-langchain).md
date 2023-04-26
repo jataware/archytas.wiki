@@ -1,4 +1,3 @@
-# Why Archytas over [LangChain](https://github.com/hwchase17/langchain)
 ## Langchain's ReAct process does not work reliably with GPT-4
 langchain defaults to GPT-3 (Davinci), but GPT-3 has limited planning capacity and frequently fails to accomplish mildly complex tasks. GPT-4 is much more capable, and quite necessary to have a chance at doing most of the things that are useful but complex
 
