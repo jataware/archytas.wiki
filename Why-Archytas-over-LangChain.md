@@ -51,14 +51,30 @@ Thought: I now know the final answer
 Final Answer: the final answer to the original input question
 ```
 
-so any descriptions you make for your tools need to keep this pattern in mind. Additionally, since it's freeform text, you're really on the hook for explaining to the LLM how you expect input, which is especially tricky if you have multiple arguments you want it to pass in. All this is to say, _**writing good prompts in langchain is a lot of work**_.
+so any descriptions you make for your tools need to keep this pattern in mind. Additionally, since it's freeform text, you're really on the hook for explaining to the LLM how you expect input, which is especially tricky if your tool needs multiple arguments. All this is to say, _**writing good prompts in langchain is a lot of work**_.
 
-Archytas makes this process trivial:
-* if your tool has type annotations, and a matching docstring, Archytas automatically generates the prompt for you. All you have to worry about is describing how your tool works, and ensuring that the docstring is up to date.
+Archytas makes this process trivial: if your tool has type annotations, and a matching docstring, Archytas will automatically generate the entire prompt for you. All you have to worry about is describing how your tool works, and ensuring that the docstring is up to date. Say you have a tool with a complicated interface:
+```python
+@tool()
+def example_tool(arg1:int, arg2:str='', arg3:dict=None) -> int:
+    """
+    Simple 1 sentence description of the tool
 
+    More detailed description of the tool. This can be multiple lines.
+    Explain more what the tool does, and what it is used for.
 
+    Args:
+        arg1 (int): Description of the first argument.
+        arg2 (str): Description of the second argument. Defaults to ''.
+        arg3 (dict): Description of the third argument. Defaults to {}.
 
-, you had to explain in detail how your tool worked so the llm could use it. but it wasn't really obvious how to explain the precise format that inputs/outputs should take.)(Archytas has a very clear paradigm that is responses are parsed as json, tool input arguments are extracted from fields in the json. prompt for this is generated automatically assuming the tool is type annotated and has a matching docstring)
+    Returns:
+        int: Description of the return value
+    """
+    # do tool work here
+```
+
+This docstring is sufficient to facilitate creating a prompt that will allow the agent to call this tool. The developer doesn't need to worry about ensuring that the prompt accurately describes the mechanics of calling tools,
 
 ## Archytas is simpler & easier to peek inside
 Under the hood, Archytas does a lot of automatic prompt generation for you. But it is very easy to peek in and see the raw values being generated/sent to the OpenAI API:
