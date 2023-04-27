@@ -45,23 +45,24 @@ Notes:
 # @tool decorator
 The tool decorator servers two main functions:
 1. creates the prompt description for the tool that the LLM sees:
-```
-myTool:
-    Simple description of what myTool does
+    ```
+    myTool:
+        Simple description of what myTool does
 
-    More detailed description of the tool. This can be multiple lines.
-    Explain more what the tool does, and what it is used for. 
-    Do not use python syntax in the description (since the LLM doesn't call functions that way).
+        More detailed description of the tool. This can be multiple lines.
+        Explain more what the tool does, and what it is used for. 
+        Do not use python syntax in the description (since the LLM doesn't call functions that way).
 
-    _input_: a json object with the following fields:
-    {
-        "a": # (int) Description of a
-        "b": # (str) Description of b
-        "c": # (bool) Description of c
-        "d": # (dict, optional) Description of d. Defaults to {}.
-    }
-    _output_: (dict) Description of the return value
+        _input_: a json object with the following fields:
+        {
+            "a": # (int) Description of a
+            "b": # (str) Description of b
+            "c": # (bool) Description of c
+            "d": # (dict, optional) Description of d. Defaults to {}.
+        }
+        _output_: (dict) Description of the return value
+    ```
+    This prompt is generated directly from the function signature and docstring. The docstring is parsed to extract the short description, long description, input arguments, and return value. Depending on the input arguments, Archytas determines a suitable format for the input, and describes that format in the prompt. E.g. this multiple argument example uses a json object as the input, but if the tool input was simpler, e.g. a single string, then the format can be simpler as well.
 
-```
 2. manages calling the function and passing the results to the LLM
     - Normally all communication with the LLM is handled as string in, string out, so the `@tool` decorator manages the conversion from string to the correct types, and then converting the results back to a string the LLM can understand
