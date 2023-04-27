@@ -1,6 +1,6 @@
 Archytas provides several built-in tools, both for demonstrating how to make tools, and for actual functionality
 
-### Built-in Tools
+### Useful Tools
 - ask_user
 - datetime
 - timestamp
