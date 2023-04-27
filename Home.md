@@ -1,13 +1,14 @@
-Welcome to the archytas wiki!
+# Archytas
+A toolbox for having LLM agents interact with tools to solve tasks in an environment. This is largely centered around the [ReAct (Reason & Action) framework](https://arxiv.org/abs/2210.03629) which has the LLM think, pick tools, and specify input, all in a loop until it decides it has completed the task. Similar in functionality to LangChain, but [[arguably a better implementation|Why-Archytas-over-LangChain]]
 
-
-## Built-in Tools
+## Tools
+### Built-in Tools
 - ask_user
 - datetime
 - timestamp
 - PythonTool
 
-## Demo Tools
+### Demo Tools
 - fib_n
 - example_tool
 - calculator
@@ -17,7 +18,8 @@ Welcome to the archytas wiki!
 
 
 
-## Custom Tools
+### Function Tools
+You can easily create simple custom tools by wrapping functions with the provided @tool decorator
 
 ```python
 from archytas.tools import tool
@@ -47,5 +49,5 @@ def example_tool(arg1:int, arg2:str='', arg3:dict=None) -> int:
     return 42
 ```
 
-## Toolsets and Stateful Tools
-(TODO)
+### Toolsets and Stateful Tools
+It's straightforward to create sets of related tools, and stateful tools by using the provided @toolset decorator on a class
