@@ -1,11 +1,11 @@
-### Overview
+## Overview
 [[Home|Home]]
 
 [[ReAct|ReAct]]
 
 [[Why Archytas over LangChain|Why-Archytas-over-LangChain]]
 
-### Tools
+## Tools
 [[Built-In Tools|Built-In-Tools]]
 * [[Python Interpreter Tool|Python-Interpreter-Tool]]
 
