@@ -66,3 +66,36 @@ The tool decorator servers two main functions:
 
 2. manages calling the function and passing the results to the LLM
     - Normally all communication with the LLM is handled as string in, string out, so the `@tool` decorator manages the conversion from string to the correct types, and then converting the results back to a string the LLM can understand
+
+For example, if an agent wanted to call this tool, it would output the following json:
+```json
+{
+    "thought": "I need to use myTool to complete the task",
+    "tool": "myTool",
+    "tool_input": {
+        "a": 5,
+        "b": "some input",
+        "c": true,
+        "d": {"override":42}
+    }
+}
+```
+
+which then gets parsed and passed into myTool
+```python
+# this example skips a lot of validation and other machinery
+
+# convert llm response to json
+action_input = json.loads(llm_response)
+
+# pull out the function input json 
+# should be an object with keys a, b, c and optionally d
+tool_input = action_input['tool_input']
+
+# pull the function out of the tool dict
+tool_name = action_input['tool']
+func = tools_dict[tool_name]
+
+# call the function
+result = func(**tool_input)
+```
