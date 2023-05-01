@@ -1,4 +1,4 @@
-### Toolsets and Stateful Tools
+## Toolsets and Stateful Tools
 It's straightforward to create sets of related tools, and stateful tools by using the provided @toolset decorator on a class. Simply:
 1. make a class containing all the functionality and methods you want the LLM to be able to access
 2. decorate the methods the LLM can use with `@tool()`. Undecorated methods will be hidden from the LLM
@@ -49,7 +49,7 @@ class MyToolset:
 Methods should be type annotated, and contain matching docstrings, same as with [[function tools|Function-Tools]] (noting that you **should not** mention the `self` parameter in the docstring).
 
 
-### SIR Toolset Example
+## SIR Toolset Example
 Here's an example toolset for managing/running SIR simulations, adjusting simulation parameters, etc.
 ```python
 from archytas.tool_utils import toolset, tool
@@ -148,7 +148,7 @@ agent = ReActAgent(tools=tools, verbose=True)
 ```
 this is useful if you want to override the default initialization of the class.
 
-### @toolset decorator
+## @toolset decorator
 The toolset decorator serves two main functions:
 1. Create the prompt for the LLM for the toolset and all its contained tools. 
     
