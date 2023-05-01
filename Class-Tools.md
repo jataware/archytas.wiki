@@ -6,6 +6,8 @@ It's straightforward to create sets of related tools, and stateful tools by usin
 4. pass either the class constructor or an instance of the class with the list of tools given to the LLM agent
 
 ```python
+from archytas.tool_utils import toolset, tool
+
 @toolset()
 class MyToolset:
     """
