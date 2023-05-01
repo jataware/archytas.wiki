@@ -1,5 +1,9 @@
 ### Toolsets and Stateful Tools
-It's straightforward to create sets of related tools, and stateful tools by using the provided @toolset decorator on a class
+It's straightforward to create sets of related tools, and stateful tools by using the provided @toolset decorator on a class. Simply:
+1. make a class containing all the functionality and methods you want the LLM to be able to access
+2. decorate the methods the LLM can use with `@tool()`. Undecorated methods will be hidden from the LLM
+3. decorate the whole class with @toolset()
+4. pass either the class constructor or an instance of the class with the list of tools given to the LLM agent
 
 
 ### SIR Toolset Example
