@@ -34,7 +34,9 @@ The user input in the demo follows the following script:
 1. What was the mean and median number of new cases? use the 7-day moving average
 1. Can you plot a histogram of the new daily cases (from the 7-day average) and mark the mean and median
 
-The only special libraries that are in the environment are `pandas`, and `matplotlib`
+The only special libraries that are in the environment are `pandas`, and `matplotlib`. At each step the agent is able to write a script to run in the python tool that solves the current prompt, making use of persistent variables in the tool during successive calls. 
 
 ## TODO
-persistent vs oneshot
+- passing in python modules, classes, functions, variables, etc.
+- having the python tool run a default prelude script (e.g. for imports, etc)
+- oneshot version of the tool with no persistence
