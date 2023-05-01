@@ -194,7 +194,7 @@ The toolset decorator serves two main functions:
       * `ModelSimulation.set_model_parameters`
       * `ModelSimulation.reset_model`
     
-    An example call the LLM might make to the toolset could look like this:
+    If the user asked the LLM to e.g. set the model parameter beta=0.004, the LLM might make the following call to the toolset:
     ```
     {
         "thought": "The user wants me to set the beta parameter to 0.004",
