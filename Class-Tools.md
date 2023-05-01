@@ -130,6 +130,7 @@ class ModelSimulation:
 
 Notice that the class contains persistent data, as well as multiple methods that the LLM could call.
 
+### Passing the toolset to the agent
 When instantiating an agent with this toolset, or any toolset, you have the option to pass the class constructor directly, or create your own instance which you pass in.
 
 ```python
