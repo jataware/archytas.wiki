@@ -1,6 +1,7 @@
 Archytas provides a (currently a work in progress) python tool that allows the LLM to write/run scripts in a persistent environment.
 
 ## Usage
+bare-bones python tool with nothing extra added
 ```python
 from archytas.tools import PythonTool
 
@@ -12,6 +13,19 @@ agent = ReActAgent(tools=tools, verbose=True)
 response = agent.query('write me a script that prints out the first 100 prime numbers')
 print(response)
 #etc...
+```
+
+In the future, you'll be able to include pre-initialized custom local variables (including `@tools` and `@toolsets`) in the python environment, as well as provide prelude code to run on initialization
+```python
+from archytas.demo_tools import fib_n, jackpot, ModelSimulation
+python = PythonTool(
+    prelude='import numpy as np\nfrom matplotlib import pyplot as plt',
+    locals={'fib_n': fib_n, 'jackpot': jackpot, 'ModelSimulation': ModelSimulation},
+)
+tools = [python]
+agent = ReActAgent(tools=tools, verbose=True)
+
+# do your queries ...
 ```
 
 ### Demo
