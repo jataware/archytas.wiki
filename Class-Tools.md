@@ -37,9 +37,16 @@ class MyToolset:
         <full docstring for this method>
         """
         ... #implementation
+
+    @tool()
+    def tool3(self, ...) -> type:
+        """
+        <full docstring for this method>
+        """
+        ... #implementation
 ```
 
-Methods should be type annotated, and contain matching docstrings, same as with [[function tools|Function-Tools]] (noting that you **should not** mention the `self` parameter in the docstring). 
+Methods should be type annotated, and contain matching docstrings, same as with [[function tools|Function-Tools]] (noting that you **should not** mention the `self` parameter in the docstring).
 
 
 ### SIR Toolset Example
@@ -131,7 +138,7 @@ This is convenient if the default instantiation of the class is adequate for you
 
 ```python
 # create an instance and modify before passing in to agent
-sim = ModelSimulation(dt=0.01)
+sim = ModelSimulation(dt=0.05)
 sim._default_parameters = {'beta': 0.003, 'gamma': 0.2, 'S': 9990, 'I': 10, 'R': 0}
 sim.reset()
 
