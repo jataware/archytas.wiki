@@ -118,6 +118,7 @@ class ModelSimulation:
         self.parameters['S'], self.parameters['I'], self.parameters['R'] = S_new, I_new, R_new
         return self.parameters
 
+    @tool()
     def reset_model(self):
         """
         Reset the model to the initial parameters
@@ -146,3 +147,58 @@ tools = [sim]
 agent = ReActAgent(tools=tools, verbose=True)
 ```
 this is useful if you want to override the default initialization of the class.
+
+### @toolset decorator
+The toolset decorator serves two main functions:
+1. Create the prompt for the LLM for the toolset and all its contained tools. 
+    
+    For the model simulation tool above, the following prompt gets generated:
+    ```
+    ModelSimulation (class):
+        Simple example of a SIR model simulation
+
+        methods:
+            get_model_parameters:
+                Get the model parameters
+
+                _input_: None
+                _output_: (dict) The model parameters in the form {param0: value0, param1: value1, ...}
+
+            reset_model:
+                Reset the model to the initial parameters
+
+                _input_: None
+                _output_: None
+            
+            run_model:
+                Run the model for a number of steps
+
+                _input_: (int, optional) The number of steps to run the model for. Defaults to 100.
+                _output_: (dict) The model results in the form {param0: value0, param1: value1, ...}
+
+            set_model_parameters:
+                Set some or all of the model parameters
+
+                _input_: a json object with the following fields:
+                {
+                    "update": # (dict) The parameters to update. Should be a dict of the form {param0: value0, param1: value1, ...}. Only the parameters specified will be updated.
+                }
+                _output_: None
+    ```
+
+2. managing calling the methods, and passing results back to the LLM
+    * this process is very similar to the way it's handled for [[function tools|Function-Tools]]. The main difference is that internally, the @toolset decorator keeps an instance of the class, and the decorator routes the calls to the correct method based on the LLM's selected actions.
+    * The LLM refers to tools in a toolset via dot notation, so for the `ModelSimulation` toolset, the LLM can refer to the following tools: 
+      * `ModelSimulation.get_model_parameters`
+      * `ModelSimulation.run_model`
+      * `ModelSimulation.set_model_parameters`
+      * `ModelSimulation.reset_model`
+    
+    An example call the LLM might make to the toolset could look like this:
+    ```
+    {
+        "thought": "The user wants me to set the beta parameter to 0.004",
+        "tool": "ModelSimulation.set_model_parameters",
+        "tool_input": {"beta": 0.004}
+    }
+    ```
