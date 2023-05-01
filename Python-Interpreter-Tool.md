@@ -1,6 +1,6 @@
 Archytas provides a (currently a work in progress) python tool that allows the LLM to write/run scripts in a persistent environment.
 
-### Usage
+## Usage
 ```python
 from archytas.tools import PythonTool
 
