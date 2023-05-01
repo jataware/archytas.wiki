@@ -15,6 +15,8 @@ print(response)
 #etc...
 ```
 
+### Pre-initializing the python environment
+
 In the future, you'll be able to include pre-initialized custom local variables (including `@tools` and `@toolsets`) in the python environment, as well as provide prelude code to run on initialization
 ```python
 from archytas.demo_tools import fib_n, jackpot, ModelSimulation
