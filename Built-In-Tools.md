@@ -1,12 +1,12 @@
 Archytas provides several built-in tools, both for demonstrating how to make tools, and for actual functionality
 
-### Useful Tools
+## Useful Tools
 - ask_user
 - datetime
 - timestamp
 - PythonTool
 
-### Demo Tools
+## Demo Tools
 - fib_n
 - example_tool
 - calculator
