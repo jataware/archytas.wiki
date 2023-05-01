@@ -55,4 +55,5 @@ The only special libraries that are in the environment are `pandas`, and `matplo
 ## TODO
 - passing in python modules, classes, functions, variables, etc.
 - having the python tool run a default prelude script (e.g. for imports, etc)
+- having a way for the LLM to lookup a provided local variable's usage docs (esp. if it's an @tool that the LLM wouldn't be familiar with)
 - oneshot version of the tool with no persistence
