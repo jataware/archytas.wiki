@@ -5,6 +5,42 @@ It's straightforward to create sets of related tools, and stateful tools by usin
 3. decorate the whole class with @toolset()
 4. pass either the class constructor or an instance of the class with the list of tools given to the LLM agent
 
+```python
+@toolset()
+class MyToolset:
+    """
+    general explanation of the class and how it's used
+    """
+    def __init__(self, ...):
+        ... #initialize, set member values, etc.
+    
+    @tool()
+    def tool1(self, a:int) -> bool:
+        """
+        Simple description of what tool1 does
+
+        More detailed description of the tool. This can be multiple lines.
+        Explain what this tool does, how it's used, how it relates to other tools in the toolset. 
+        Do not use python syntax in the description (since the LLM doesn't call functions that way).
+
+        Args:
+            a (int): Description of a
+
+        Returns:
+            bool: Description of the return value
+        """
+        ... #implementation
+
+    @tool()
+    def tool2(self, s:str, v:dict) -> float:
+        """
+        <full docstring for this method>
+        """
+        ... #implementation
+```
+
+Methods should be type annotated, and contain matching docstrings, same as with [[function tools|Function-Tools]] (noting that you **should not** mention the `self` parameter in the docstring). 
+
 
 ### SIR Toolset Example
 Here's an example toolset for managing/running SIR simulations, adjusting simulation parameters, etc.
