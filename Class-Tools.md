@@ -140,7 +140,7 @@ This is convenient if the default instantiation of the class is adequate for you
 # create an instance and modify before passing in to agent
 sim = ModelSimulation(dt=0.05)
 sim._default_parameters = {'beta': 0.003, 'gamma': 0.2, 'S': 9990, 'I': 10, 'R': 0}
-sim.reset()
+sim.reset_model()
 
 tools = [sim]
 agent = ReActAgent(tools=tools, verbose=True)
