@@ -1,7 +1,7 @@
 ## Overview
 [[Home|Home]]
 
-[[ReAct|ReAct]]
+[[Reson & Action|Reason-&-Action-(ReAct)]]
 
 [[Why Archytas over LangChain|Why-Archytas-over-LangChain]]
 
