@@ -1,4 +1,4 @@
-ReAct, short for Reason & Action, is the main process we get GPT-4 to do useful work. The ReAct process is outlined in this [paper](https://arxiv.org/abs/2210.03629), But the tldr is that you tell the LLM to format its output a certain way, then parse that output and select/run a tool based on the parsed output.
+Reason & Action (ReAct), is the main process we get GPT-4 to do useful work. The ReAct process is outlined in this [paper](https://arxiv.org/abs/2210.03629), But the tldr is that you tell the LLM to format its output a certain way, then parse that output and select/run a tool based on the parsed output.
 
 ## How does it actually work?
 At a fundamental level, Large Language Models can be thought of as a very advanced autocomplete. Thus, this entire library is just an exercise in fancy prompt engineering.
