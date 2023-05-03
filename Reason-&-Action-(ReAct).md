@@ -71,7 +71,7 @@ For example, if the user asked you what the square-root of 2, you would use the 
 - The user cannot see your thoughts. If you want to communicate to tell the user something, it should be via the ask_user or final_answer tools.
 ```
 
-### Using the prompt with ReAct
+### Using the prompt in a ReAct loop
 The user's first query gets appended to the bottom of this prompt, which gets fed into the OpenAI GPT-4 text completion API. GPT-4 is good enough to make it's response follow the specified json format, which we can then parse, and run actions accordingly.
 
 The LLM output, and the tool results are appended to the bottom of the prompt, and then the OpenAI API is called again. This repeats until the agent calls the tool `"final_answer"`, `"fail_task"`, or the library or user interrupts the ReAct loop
