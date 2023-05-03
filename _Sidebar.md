@@ -1,7 +1,7 @@
 ## Overview
 [[Home|Home]]
 
-[[Reson & Action|Reason-and-Action]]
+[Reason & Action](https://github.com/jataware/archytas/wiki/Reason-&-Action)
 
 [[Why Archytas over LangChain|Why-Archytas-over-LangChain]]
 
