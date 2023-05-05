@@ -33,7 +33,6 @@ def myTool(a:int, b:str, c:bool, d:dict=None) -> dict:
     # do something with a, b, c, d
     # result = ...
     return result
-    """
 ```
 
 
