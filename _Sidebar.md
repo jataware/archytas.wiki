@@ -2,6 +2,7 @@
 [[Home|Home]]
 
 [Reason & Action](https://github.com/jataware/archytas/wiki/Reason-&-Action)
+* [[Flow Control and Errors]]
 
 [[Why Archytas over LangChain|Why-Archytas-over-LangChain]]
 
