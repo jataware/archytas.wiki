@@ -3,6 +3,19 @@ While interacting with the LLM react agent, it is possible to inject context mes
 - (etc/todo)
 
 ## Managing Context
-Currently there are two methods for injecting context into the chat history for an `agent`:
-- `id = agent.add_context("some context message")`
-- `id = agent.add_timed_context("some message that will be deleted after n steps", n)`
+Context can be created by calling one of the add_context methods on the agent
+```python
+agent = ReActAgent(...)
+
+# add permanent context
+id = agent.add_context("some context message")
+
+# add timed context
+id = agent.add_timed_context("some message that will be deleted after 1 step")
+id = agent.add_timed_context("some message that will be deleted after n steps", n)
+```
+
+Context can be removed via the `remove_context` function given the message's `id`
+```python
+agent.delete_context(id)
+```
