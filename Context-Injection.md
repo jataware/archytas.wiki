@@ -21,3 +21,6 @@ Context can be removed via the `remove_context` function given the message's `id
 ```python
 agent.delete_context(id)
 ```
+
+## Example Use Cases
+(todo)
