@@ -1,5 +1,6 @@
 While interacting with the LLM react agent, it is possible to inject context messages into the chat history. Context messages are very flexible and can be used in a number of different ways:
 - providing the agent with information about the current state of a tool
+- temporarily including chat history that can be deleted later to save context length
 - (etc/todo)
 
 ## Managing Context
@@ -11,15 +12,20 @@ agent = ReActAgent(...)
 id = agent.add_context("some context message")
 
 # add timed context
-id = agent.add_timed_context("some message that will be deleted after 1 step")
-id = agent.add_timed_context("some message that will be deleted after n steps", n)
+n = 5
+id = agent.add_context("some message that will be deleted after n steps", lifetime=n)
 ```
 
 Timed context messages are automatically deleted from the chat after the specified number of steps (default of 1), or you can manually delete them before the time expires
 
-Context can be removed via the `remove_context` function given the message's `id`
+Context can be removed via the `clear_context` function given the message's `id`
 ```python
-agent.delete_context(id)
+agent.clear_context(id)
+```
+
+Additionally, all context can be cleared with `clear_all_context`
+```python
+agent.clear_all_context()
 ```
 
 ## Example Use Cases
