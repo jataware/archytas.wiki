@@ -80,15 +80,10 @@ class DatasetToolset:
     df: Optional[pd.DataFrame]
 
     def __init__(self, *args, **kwargs): ...
-
     def set_dataset(self, dataset_id, agent=None): ...
-
     def load_dataframe(self, filename=None): ...
-
     def reset(self): ...
-
     def send_dataset(self): ...
-
     def context(self):
         return f"""You are an analyst whose goal is to help with scientific data analysis and manipulation in Python.
 
@@ -107,34 +102,10 @@ If you are asked to manipulate or visualize the dataset, use the generate_python
 """
 
     @tool()
-    def dataset_info(self) -> str:
-        """
-        Inspect the dataset and return information and metadata about it.
-
-        This should be used to answer questions about the dataset, including information about the columns,
-        and default parameter values and initial states.
-
-
-        Returns:
-            str: a textual representation of the dataset
-        """
-        # Need to actually track things. Maybe a good idea to split this in to finer tools so certain things can be queried?
-        output = f"""
-Dataframe head:
-{self.df.head(15)}
-Columns:
-{self.df.columns}
-dtypes:
-{self.df.dtypes}
-Statistics:
-{self.df.describe()}
-"""
-        return output
+    def dataset_info(self) -> str: ...
 
     @tool()
-    def generate_python_code(
-        self, query: str, agent: AgentRef, loop: LoopControllerRef
-    ) -> str:
+    def generate_python_code(self, query: str, agent: AgentRef, loop: LoopControllerRef) -> str:
         """
         Generated Python code to be run in an interactive Jupyter notebook for the purpose of exploring, modifying and visualizing a Pandas Dataframe.
 
@@ -149,21 +120,36 @@ Statistics:
         Returns:
             str: A LLM prompt that should be passed evaluated.
         """
-        # set up the agent
-        prompt = ...
+        
+        # set up a sub agent and have it generate the code 
+        prompt = ... # tell the llm to write code to solve the query the user asked about the data
         llm_response = agent.oneshot(prompt=prompt, query=query)
+
+        # Make agent exit react loop after calling this tool
         loop.set_state(loop.STOP_SUCCESS)
+        
+        # extract the generated code
         preamble, code, coda = re.split("```\w*", llm_response)
-        result = json.dumps(
-            {
-                "action": "code_cell",
-                "language": "python",
-                "content": code.strip(),
-            }
-        )
+
+        # package up the code and return it for use
+        result = ...
         return result
 ```
 
+In this use case, the main agent uses a sub agent to generate, but not run, code which then gets used later in a jupyter notebook interface. There are other tools in this interface that the main agent may be used via the ReAct pattern, but when the LLM decides it needs some code, the system needs to break out of the react loop so the generated code can be handled.
+
+To break out of the react loop, the `generate_python_code` function has an argument `loop:LoopControllerRef` which is then used in the body to indicate that the ReAct loop should be broken out of:
+```python
+loop.set_state(loop.STOP_SUCCESS)
+```
+
+In addition to breaking out of the loop normally, the `loop` reference can be used to catastrophically break out of the ReAct loop, similar to how too many exceptions will end the loop early.
+
+```python
+loop.set_state(loop.STOP_FATAL)
+```
+
+This will also stop the loop, and raise an exception at the call to `agent.react()` which may or may not be caught and then shown to the user, e.g. as in the [example repl chat](https://github.com/jataware/archytas/blob/master/archytas/repl.py#L35)
 
 (TODO)
 - effect handler
