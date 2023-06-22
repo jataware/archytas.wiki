@@ -9,19 +9,27 @@ The following dependencies are available to be hooked into:
 To use a dependency, simply include an argument in your @tool function signature with the type of the dependency you want. e.g.
 ```python
 @tool
-def myTool(args..., agent:AgentRef)
+def myTool(args..., agent:AgentRef):
     ...
 
 @tool
-def myTool(args..., raw_tool:ToolFnRef)
+def myTool(args..., raw_tool:ToolFnRef):
     ...
 
 @tool
-def myTool(args..., tool_name:ToolNameRef)
+def myTool(args..., tool_name:ToolNameRef):
     ...
 
 @tool
-def myTool(args..., loop_controller:LoopControllerRef)
+def myTool(args..., loop_controller:LoopControllerRef):
+    ...
+```
+
+Or more than one at a time if you need multiple
+
+```python
+@tool
+def myTool(args..., agent:AgentRef, raw_tool:ToolFnRef, tool_name:ToolNameRef, loop_controller:LoopControllerRef):
     ...
 ```
 
