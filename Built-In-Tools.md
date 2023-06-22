@@ -13,3 +13,4 @@ These are example tools mainly used to demonstrate how to create and format new 
 - **calculator:** computes the result of simple calculations given as a string
 - **Jackpot:** example of a class based tool. Runs a simple lottery game.
 - **ModelSimulation:** example of a class based tool. Runs a simple SIR model simulation.
+- **pirate_subquery:** demonstrates running a sub LLM query as part of a tool. Answers the input question with a pirate accent
