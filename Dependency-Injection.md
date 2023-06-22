@@ -151,5 +151,8 @@ loop.set_state(loop.STOP_FATAL)
 
 This will also stop the loop, and raise an exception at the call to `agent.react()` which may or may not be caught and then shown to the user, e.g. as in the [example repl chat](https://github.com/jataware/archytas/blob/master/archytas/repl.py#L35)
 
+A more in depth explanation of flow control and exception handling is in [[Flow Control and Errors]]
+
+##
 (TODO)
 - effect handler
