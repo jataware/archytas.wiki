@@ -17,7 +17,7 @@ n = 5
 id = agent.add_context("some message that will be deleted after n steps", lifetime=n)
 ```
 
-Timed context messages are automatically deleted from the chat after the specified number of steps (default of 1), or you can manually delete them before the time expires
+Timed context messages are automatically deleted from the chat after the specified number of steps, or you can manually delete them before the time expires
 
 Context can be removed via the `clear_context` function given the message's `id`
 ```python
