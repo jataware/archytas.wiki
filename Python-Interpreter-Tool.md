@@ -5,9 +5,7 @@ bare-bones python tool with nothing extra added
 ```python
 from archytas.tools import PythonTool
 
-
-tools = [PythonTool]
-agent = ReActAgent(tools=tools, verbose=True)
+agent = ReActAgent(tools=[PythonTool], verbose=True)
 
 # query agent
 response = agent.query('write me a script that prints out the first 100 prime numbers')
