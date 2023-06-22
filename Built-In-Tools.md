@@ -7,7 +7,7 @@ Archytas provides several built-in tools, both for demonstrating how to make too
 - **PythonTool:** let's the LLM run a python script. see [[Python Interpreter Tool]]
 
 ## Demo Tools: [demo_tools.py](https://github.com/jataware/archytas/blob/master/archytas/demo_tools.py)
-These are example tools mainly used to demonstrate how to create and format new tools
+These are example tools mainly used to demonstrate how to create and format new tools and toolsets
 - **fib_n:** compute's the n'th fibonacci number
 - **example_tool:** simple demonstration of how to format tools correctly
 - **calculator:** computes the result of simple calculations given as a string
