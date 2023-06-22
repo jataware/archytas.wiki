@@ -67,6 +67,103 @@ This is the instance of the function (or instance method) that is being called b
 ### Tool Name
 This is just the name of the tool being called, as provided by the LLM. Typically this will exactly match the current function name, unless the name was overridden
 
+### Loop Controller
+This is an object mainly for managing early exits from the react loop. E.g. you have a tool that you want the agent to call, and then after it should always exit the react loop without considering calling other tools. This dependency allows for both graceful and ungraceful exits from the react loop.
+
+An example use case is the dataset toolset
+
+```python
+@toolset()
+class DatasetToolset:
+
+    dataset_id: Optional[int]
+    df: Optional[pd.DataFrame]
+
+    def __init__(self, *args, **kwargs): ...
+
+    def set_dataset(self, dataset_id, agent=None): ...
+
+    def load_dataframe(self, filename=None): ...
+
+    def reset(self): ...
+
+    def send_dataset(self): ...
+
+    def context(self):
+        return f"""You are an analyst whose goal is to help with scientific data analysis and manipulation in Python.
+
+You are working on a dataset named: {self.dataset.get('name')}
+
+The description of the dataset is:
+{self.dataset.get('description')}
+
+The dataset has the following structure:
+--- START ---
+{self.dataset_info()}
+--- END ---
+
+Please answer any user queries to the best of your ability, but do not guess if you are not sure of an answer.
+If you are asked to manipulate or visualize the dataset, use the generate_python_code tool.
+"""
+
+    @tool()
+    def dataset_info(self) -> str:
+        """
+        Inspect the dataset and return information and metadata about it.
+
+        This should be used to answer questions about the dataset, including information about the columns,
+        and default parameter values and initial states.
+
+
+        Returns:
+            str: a textual representation of the dataset
+        """
+        # Need to actually track things. Maybe a good idea to split this in to finer tools so certain things can be queried?
+        output = f"""
+Dataframe head:
+{self.df.head(15)}
+Columns:
+{self.df.columns}
+dtypes:
+{self.df.dtypes}
+Statistics:
+{self.df.describe()}
+"""
+        return output
+
+    @tool()
+    def generate_python_code(
+        self, query: str, agent: AgentRef, loop: LoopControllerRef
+    ) -> str:
+        """
+        Generated Python code to be run in an interactive Jupyter notebook for the purpose of exploring, modifying and visualizing a Pandas Dataframe.
+
+        Input is a full grammatically correct question about or request for an action to be performed on the loaded dataframe.
+
+        Assume that the dataframe is already loaded and has the variable name `df`.
+        Information about the dataframe can be loaded with the `dataset_info` tool.
+
+        Args:
+            query (str): A fully grammatically correct queistion about the current dataset.
+
+        Returns:
+            str: A LLM prompt that should be passed evaluated.
+        """
+        # set up the agent
+        prompt = ...
+        llm_response = agent.oneshot(prompt=prompt, query=query)
+        loop.set_state(loop.STOP_SUCCESS)
+        preamble, code, coda = re.split("```\w*", llm_response)
+        result = json.dumps(
+            {
+                "action": "code_cell",
+                "language": "python",
+                "content": code.strip(),
+            }
+        )
+        return result
+```
+
 
 (TODO)
 - effect handler
