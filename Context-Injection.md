@@ -29,4 +29,5 @@ agent.clear_all_context()
 ```
 
 ## Example Use Cases
-(todo)
+- [Archycoder](https://github.com/jataware/archycoder) uses context to share the current state of the user's program with the LLM. The context is updated every message so that the program and the LLM never get out of sync
+- [Jupyter LLM](https://github.com/DARPA-ASKEM/jupyter-llm/blob/main/toolsets/dataset_toolset.py) uses context to indicate the current data being operated on so the LLM can correctly handle data manipulations and analysis
