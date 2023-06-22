@@ -2,7 +2,7 @@ While interacting with the LLM react agent, it is possible to inject context mes
 - providing the agent with information about the current state of a tool
 - temporarily including chat history that can be deleted later to save context length
 - giving the LLM instructions that are only relevant for its next response
-- (etc/todo)
+- etc
 
 ## Managing Context
 Context can be created by calling one of the add_context methods on the agent
