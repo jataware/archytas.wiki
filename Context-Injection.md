@@ -1,6 +1,7 @@
 While interacting with the LLM react agent, it is possible to inject context messages into the chat history. Context messages are very flexible and can be used in a number of different ways:
 - providing the agent with information about the current state of a tool
 - temporarily including chat history that can be deleted later to save context length
+- giving the LLM instructions that are only relevant for its next response
 - (etc/todo)
 
 ## Managing Context
