@@ -13,7 +13,8 @@
 
 [[Function Tools|Function-Tools]]
 
-[[Class Tools|Class-Tools]]
+[[Class Tools]]
 
 [[Dependency Injection]]
 
+[[Flow Control and Errors]]
