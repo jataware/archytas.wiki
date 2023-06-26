@@ -4,7 +4,6 @@
 [Reason & Action](https://github.com/jataware/archytas/wiki/Reason-&-Action)
 * [[Flow Control and Errors]]
 * [[Context Injection]]
-* [[Dependency Injection]]
 
 [[Why Archytas over LangChain|Why-Archytas-over-LangChain]]
 
@@ -15,4 +14,6 @@
 [[Function Tools|Function-Tools]]
 
 [[Class Tools|Class-Tools]]
+
+[[Dependency Injection]]
 
