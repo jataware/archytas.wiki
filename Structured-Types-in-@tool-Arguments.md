@@ -133,3 +133,12 @@ class C:
 ```
 
 this mostly comes down to not having a good method to describe to the agent how to construct one or the other of the structured types, and indicate which one. might just require some prompt engineering for the tool description though
+
+## Other Considerations
+* dataclasses don't typically support per-argument descriptions, but descriptions are supported via the dataclass.field metadata parameter: 
+
+```python
+@dataclass
+class A:
+    a: type = field(metadata={"description": "description of this parameter"})
+```
