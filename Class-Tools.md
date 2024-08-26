@@ -2,13 +2,11 @@
 It's straightforward to create sets of related tools, and stateful tools by using the provided @toolset decorator on a class. Simply:
 1. make a class containing all the functionality and methods you want the LLM to be able to access
 2. decorate the methods the LLM can use with `@tool()`. Undecorated methods will be hidden from the LLM
-3. decorate the whole class with @toolset()
-4. pass either the class constructor or an instance of the class with the list of tools given to the LLM agent
+3. pass either the class constructor or an instance of the class with the list of tools given to the LLM agent
 
 ```python
-from archytas.tool_utils import toolset, tool
+from archytas.tool_utils import tool
 
-@toolset()
 class MyToolset:
     """
     general explanation of the class and how it's used
@@ -16,7 +14,7 @@ class MyToolset:
     def __init__(self, ...):
         ... #initialize, set member values, etc.
     
-    @tool()
+    @tool
     def tool1(self, a:int) -> bool:
         """
         Simple description of what tool1 does
@@ -33,14 +31,14 @@ class MyToolset:
         """
         ... #implementation
 
-    @tool()
+    @tool
     def tool2(self, s:str, v:dict) -> float:
         """
         <full docstring for this method>
         """
         ... #implementation
 
-    @tool()
+    @tool
     def tool3(self, ...) -> type:
         """
         <full docstring for this method>
@@ -54,10 +52,9 @@ Methods should be type annotated, and contain matching docstrings, same as with 
 ## SIR Toolset Example
 Here's an example toolset for managing/running SIR simulations, adjusting simulation parameters, etc.
 ```python
-from archytas.tool_utils import toolset, tool
+from archytas.tool_utils import tool
 
 
-@toolset()
 class ModelSimulation:
     """
     Simple example of a SIR model simulation
@@ -67,7 +64,7 @@ class ModelSimulation:
         self.parameters = self._default_parameters.copy()
         self.dt = dt
 
-    @tool()
+    @tool
     def get_model_parameters(self) -> dict:
         """
         Get the model parameters
@@ -78,7 +75,7 @@ class ModelSimulation:
         """
         return self.parameters
 
-    @tool()
+    @tool
     def set_model_parameters(self, update:dict):
         """
         Set some or all of the model parameters
@@ -88,7 +85,7 @@ class ModelSimulation:
         """
         self.parameters.update(update)
 
-    @tool()
+    @tool
     def run_model(self, steps:int=100) -> dict:
         """
         Run the model for a number of steps
@@ -120,7 +117,7 @@ class ModelSimulation:
         self.parameters['S'], self.parameters['I'], self.parameters['R'] = S_new, I_new, R_new
         return self.parameters
 
-    @tool()
+    @tool
     def reset_model(self):
         """
         Reset the model to the initial parameters
@@ -151,9 +148,9 @@ agent = ReActAgent(tools=tools, verbose=True)
 ```
 this is useful if you want to override the default initialization of the class.
 
-## @toolset decorator
-The toolset decorator serves two main functions:
-1. Create the prompt for the LLM for the toolset and all its contained tools. 
+## @tool decorator
+When a `@tool` decorator is applied to any method on a class, the following happens:
+1. Create the prompt for the LLM for the whole toolset and all its contained tools. 
     
     For the model simulation tool above, the following prompt gets generated:
     ```
@@ -190,7 +187,7 @@ The toolset decorator serves two main functions:
     ```
 
 2. managing calling the methods, and passing results back to the LLM
-    * this process is very similar to the way it's handled for [[function tools|Function-Tools]]. The main difference is that internally, the @toolset decorator keeps an instance of the class, and the decorator routes the calls to the correct method based on the LLM's selected actions.
+    * this process is very similar to the way it's handled for [[function tools|Function-Tools]]. The main difference is that internally, the Archytas keeps an instance of the class, and routes the calls to the correct method based on the LLM's selected actions.
     * The LLM refers to tools in a toolset via dot notation, so for the `ModelSimulation` toolset, the LLM can refer to the following tools: 
       * `ModelSimulation.get_model_parameters`
       * `ModelSimulation.run_model`
