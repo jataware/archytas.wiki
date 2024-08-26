@@ -74,7 +74,7 @@ def some_tool(a: A, c: C) -> str:
 
 Once created, Archytas will generate an appropriate prompt explaining how the agent can construct the structured type by providing it in nested dictionary format. At runtime, when the agent calls a tool expecting a structured type, the agent generates the json string for the dictionary, which is then parsed and converted into an instance of the structured type for use in the tool function.
 
-Dataclasses and pydantic models are both commonly used to represent structured data, so supporting both formats seems like a good bet. There could be other structured types that would be valuable to support in the future, but this is a good starting point.
+Dataclasses and pydantic models are both commonly used to represent structured data, so supporting both formats is a good initial start. There could be other structured types that would be valuable to support in the future, but this is a good starting point.
 
 The prompt generated for the above tools would look something like this:
 
