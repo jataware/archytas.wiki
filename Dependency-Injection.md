@@ -41,7 +41,7 @@ A reference to the underlying LLM agent. This can be useful in a number of cases
 The `pirate_subquery` demo tool demonstrates receiving the injected agent reference, and using it to make a sub-query to the same agent
 
 ```python
-@tool()
+@tool
 def pirate_subquery(query:str, agent:AgentRef) -> str:
     """
     Runs a subquery using a oneshot agent in which answers will be worded like a pirate.
@@ -73,7 +73,6 @@ This is an object mainly for managing early exits from the react loop. E.g. you 
 An example use case is the dataset toolset
 
 ```python
-@toolset()
 class DatasetToolset:
 
     dataset_id: Optional[int]
@@ -101,10 +100,10 @@ Please answer any user queries to the best of your ability, but do not guess if 
 If you are asked to manipulate or visualize the dataset, use the generate_python_code tool.
 """
 
-    @tool()
+    @tool
     def dataset_info(self) -> str: ...
 
-    @tool()
+    @tool
     def generate_python_code(self, query: str, agent: AgentRef, loop: LoopControllerRef) -> str:
         """
         Generated Python code to be run in an interactive Jupyter notebook for the purpose of exploring, modifying and visualizing a Pandas Dataframe.
