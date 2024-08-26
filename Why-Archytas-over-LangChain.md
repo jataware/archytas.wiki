@@ -60,7 +60,7 @@ so any descriptions you make for your tools need to keep this pattern in mind. A
 
 Archytas makes this process trivial: if your tool has type annotations, and a matching docstring, Archytas will automatically generate the entire prompt for you. All you have to worry about is describing how your tool works, and ensuring that the docstring is up to date. Say you have a tool with a complicated interface:
 ```python
-@tool()
+@tool
 def example_tool(arg1:int, arg2:str='', arg3:dict=None) -> int:
     """
     Simple 1 sentence description of the tool
