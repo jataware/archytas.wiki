@@ -7,7 +7,7 @@ This is the main method for communicating errors to the LLM. When an exception i
 For example this simple calculator tool only supports one operation at a time, and throws an exception if the inputs are not valid:
 
 ```python
-@tool()
+@tool
 def calculator(expression:str) -> float:
     """
     A simple calculator tool. Can perform basic arithmetic
