@@ -4,12 +4,12 @@ Function tools are the simplest way to build custom tools for a [`ReActAgent`](h
 1. create your function
 1. add type annotations
 1. add a docstring (with matching type information)
-1. add the `@tool()` decorator
+1. add the `@tool` decorator
 
 ```python
 from archytas.tool_utils import tool
 
-@tool()
+@tool
 def myTool(a:int, b:str, c:bool, d:dict=None) -> dict:
     """
     Simple description of what myTool does
