@@ -14,7 +14,7 @@
 
 [[Class Tools]]
 
-[[Structured Types as @tool Arguments]]
+[[Structured Types in @tool Arguments]]
 
 [[Dependency Injection]]
 
