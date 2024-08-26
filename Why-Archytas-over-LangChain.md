@@ -21,6 +21,10 @@ Archytas has a consistent interface for all tools it presents to the LLM: **JSON
 * `str`
 * `None`
 
+Additionally, support has been added to allow for arbitrary structured types as tool arguments:
+* `dataclass`
+* `BaseModel` from `pydantic`
+
 When the LLM is interacting with tools, Archytas will automatically parse/convert the LLM string into the correct types corresponding to the tool's function signature. Then when the tool returns it's response (if any), Archytas will then convert it back into a string the LLM can understand. This means that your tool functions can look much more like regular functions with multiple arguments, typing, etc. and aren't forced to conform to the `def mytool(s:str) -> str` interface required by langchain
 
 ## Archytas effortlessly works with stateful tools and sets of related tools
@@ -28,8 +32,8 @@ If your python-fu is strong then yes you can certainly create a langchain tool t
 
 Additionally, if you want to have a set of related tools that are conceptually bundled together, there's not really a canonical approach for doing this in langchain. To do so, it's ultimately a matter of giving your tools good names, and then explaining very well in all of the tool descriptions how they interact, and work together.
 
-### @toolsets
-Archytas provides the @toolset decorator which applies to classes. This easily solves both handling tools with state, as well as bundled toolsets that have many related tools. The class interface provides a solid conceptual interface for bundling related tools, as well as for managing stateful tools
+### toolsets
+In Archytas, the @tool decorator can simply be applied to class methods, creating a toolset. This easily solves both handling tools with state, as well as bundled toolsets that have many related tools. The class interface provides a solid conceptual interface for bundling related tools, as well as for managing stateful tools
 * e.g. Let's say you were making a bunch of math tools, you could have `Math.sin`, `Math.abs`, `Math.sqrt`, `Math.pi`, etc. all be grouped together under a single math toolset. Archytas automatically generates a prompt for the LLM explaining how to access each of the subtools in the toolset, and manages delegating calls to the correct methods in the class.
 * For stateful tools, Archytas maintains an instance of the class toolset when running the ReAct loop, making it trivial to maintain and update the state whenever any of the tool methods are called.
 
