@@ -14,6 +14,8 @@
 
 [[Class Tools]]
 
+[[Structured Types as @tool Arguments]]
+
 [[Dependency Injection]]
 
 [[Flow Control and Errors]]
